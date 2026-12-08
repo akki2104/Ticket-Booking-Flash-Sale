@@ -5,6 +5,7 @@ seats, how do you guarantee exactly 100 bookings and zero seats sold twice, and 
 
 > **Status: work in progress. Milestone 0 (scaffold) is complete. There are no benchmark results yet.**
 > Numbers appear in this README only after they come from a reproducible run. Until then there are none.
+> The design review (scope, estimation, API, data model, architecture) comes next. See [CLAUDE.md](CLAUDE.md).
 
 ## The idea
 
@@ -25,7 +26,7 @@ Most ticket-booking demos show a single approach that works. This project instea
    the expiry sweeper at the exact boundary) and checks the verifier after each.
 
 The full design, with reasoning and rejected alternatives, is in the
-[design plan](https://github.com/akki2104/System-Design-Learnings/blob/main/FinalizedProjects/P01_Ticket_Booking_Flash_Sale.md).
+[design plan (a draft, under review)](docs/planning/P01_DESIGN_PLAN.md).
 
 ## Quick start
 
