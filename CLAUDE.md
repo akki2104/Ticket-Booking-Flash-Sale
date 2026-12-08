@@ -166,3 +166,7 @@ Apply the OOP and SOLID he has learned (`LLD/L001`, `LLD/L002` in the curriculum
 ## 7. Status
 
 M0 (scaffold) is done and green in CI. **The design review (section 3) has not started.** Start there.
+
+**Open items carried over from the first session:**
+- Scaffold walkthrough: Layer 1 (config, db, main) was explained. Layers 2-6 are still owed (models and Alembic; tests; quality gates; Docker/Compose/Prometheus; CI, ADRs, README). Offer these as short walk-throughs, interleaved with the design review.
+- Small task for him: make `tests/unit/test_config.py::test_defaults_are_sensible` independent of his environment. `_env_file=None` alone is not enough, because real `TICKETING_*` environment variables still apply.
