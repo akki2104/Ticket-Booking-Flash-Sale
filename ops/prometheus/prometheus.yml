@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: ticketing-api
+    # Trailing slash: the metrics app is mounted at /metrics, and without it
+    # Starlette answers with a redirect.
+    metrics_path: /metrics/
+    static_configs:
+      - targets: ["api:8000"]
