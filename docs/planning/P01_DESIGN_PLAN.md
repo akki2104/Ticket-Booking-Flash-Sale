@@ -1,6 +1,7 @@
 # Project 1: Ticket Booking / Flash Sale System
 
 **Status:** DRAFT. Written by an earlier mentor session (finalized 2026-11-17, revised 2026-12-08). The learner has NOT yet reviewed it section by section: treat it as a proposal to challenge, not a decision. Moved into this repository on 2026-12-08. Only the M0 scaffold is built.
+**Design review progress:** Step 1 (requirements and scope) reviewed and accepted on 2026-12-08, see [ADR 0003](../adr/0003-scope-and-requirements.md). Section 1 below is replaced by that ADR. Steps 2 to 5 are still DRAFT.
 **Build order:** 1 of 3
 **One-line pitch:** 10,000 users compete for 100 seats at the same instant and exactly 100 bookings are created, with zero seats sold twice, proven by an independent verifier and four strategies benchmarked side by side.
 **Code lives in:** this repository (`github.com/akki2104/Ticket-Booking-Flash-Sale`). This plan was moved here from the curriculum repo (`FinalizedProjects/`).
@@ -32,27 +33,11 @@
 
 ## 1. Requirements
 
-### Functional
-- List events and show a seat map with each seat's status.
-- **Hold** one or more seats for a user for a fixed time (default 5 minutes). All-or-nothing.
-- **Confirm** a hold into a booking after a mock payment succeeds.
-- Release a hold when it expires or the user cancels.
-- A seat is never booked by two users.
-- A seat is never actively held by two users at the same time.
-- A retried confirm request never creates two bookings.
-- Live seat-map updates over WebSocket (stretch, in scope).
+**Reviewed and accepted 2026-12-08. The authoritative version is [ADR 0003](../adr/0003-scope-and-requirements.md).** The original draft mixed solutions into the requirements (Redis, the database clock, WebSocket) and lacked availability, durability and a staleness number. In short:
 
-### Non-functional
-- **Correctness is the hard requirement:** zero oversells, proven by the load test and by the independent verifier.
-- Hold request latency: target p99 under 200 ms at the test load (a target to measure, not a claim).
-- The seat map may be a few seconds stale. The hold and confirm paths may not be stale.
-- The system stays correct if Redis is down, flushed or wrong (slower is acceptable).
-- All time comparisons use the **database clock**, never an application server's clock.
-
-### Out of scope
-Real payment gateway, seat pricing tiers, refunds beyond one mock path, user accounts beyond a user id, a full UI.
-
----
+- **Scope:** reserved seats (general admission is out), hold then confirm with expiry, first request to reach the database wins (fairness and waiting room are out).
+- **Functional:** hold 1 to 4 seats for 5 minutes, one active hold per user per event, idempotent confirm, early release.
+- **Non-functional targets:** oversell 0, hold p99 < 200 ms at 1,000 req/s, seat map at most 5 s stale, confirmed bookings durable, 99.9% availability for hold and confirm with correctness winning over availability.
 
 ## 2. Estimation and benchmark method
 
@@ -244,6 +229,9 @@ Three actors can touch a hold at the same instant: the user confirming, the swee
 A dedicated test fires confirm and the sweeper at the exact expiry boundary thousands of times and asserts the verifier finds no violation.
 
 ### 6.5 General-admission variant (flash sale of N identical items)
+
+> **Out of scope** per ADR 0003 (D1). Kept as a reference for the interview answer, not built.
+
 ```sql
 UPDATE inventory SET remaining = remaining - 1 WHERE item_id = $1 AND remaining > 0;
 ```
